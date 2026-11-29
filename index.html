@@ -1,121 +1,122 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-<title>DEATHBYTE — Premium Digital Identity</title>
-<meta name="description" content="DEATHBYTE — a premium digital identity and secure contact hub. Connect via Instagram, Telegram, and WhatsApp." />
-<link rel="canonical" href="https://www.deathbyte0x.win/" />
-<meta name="theme-color" content="#000000" />
-<meta name="robots" content="index,follow" />
-
-<!-- Open Graph -->
-<meta property="og:type" content="website" />
-<meta property="og:title" content="DEATHBYTE" />
-<meta property="og:description" content="Premium digital identity. Encrypted presence." />
-<meta property="og:url" content="https://www.deathbyte0x.win/" />
-<meta property="og:image" content="https://www.deathbyte0x.win/og-image.png" />
-<meta property="og:site_name" content="DEATHBYTE" />
-
-<!-- Twitter -->
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="DEATHBYTE" />
-<meta name="twitter:description" content="Premium digital identity. Encrypted presence." />
-<meta name="twitter:image" content="https://www.deathbyte0x.win/og-image.png" />
-
-<link rel="manifest" href="/site.webmanifest" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' font-family='monospace' font-size='36' fill='%23fff'%3ED%3C/text%3E%3C/svg%3E" />
-
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
-
-<link rel="stylesheet" href="/style.css" />
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "DEATHBYTE",
-  "url": "https://www.deathbyte0x.win/",
-  "sameAs": [
-    "https://instagram.com/deathbyte0x",
-    "https://t.me/deathbyte0x",
-    "https://t.me/about_deathbyte"
-  ]
-}
-</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090a0f">
+  <meta name="description" content="Public account status monitoring dashboard for TikTok, Instagram, Snapchat, and Telegram.">
+  <title>Sentinel — Account Status Monitor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <canvas id="ambient" aria-hidden="true"></canvas>
 
-<canvas id="particles" aria-hidden="true"></canvas>
-<div class="grid" aria-hidden="true"></div>
-<div class="glow glow-a" aria-hidden="true"></div>
-<div class="glow glow-b" aria-hidden="true"></div>
+  <aside class="sidebar">
+    <a class="brand" href="#" aria-label="Sentinel home">
+      <span class="brand-mark">S</span>
+      <span>SENTINEL</span>
+    </a>
 
-<a class="skip-link" href="#main">Skip to content</a>
+    <nav class="nav" aria-label="Main navigation">
+      <button class="nav-item active" data-view="dashboard"><span>⌂</span> Dashboard</button>
+      <button class="nav-item" data-view="monitoring"><span>◉</span> Monitoring <b id="monitorCount">0</b></button>
+      <button class="nav-item" data-view="history"><span>◷</span> History</button>
+    </nav>
 
-<header class="topbar">
-  <div class="brand">
-    <span class="dot"></span>
-    <span class="brand-name" id="brand-name">DEATHBYTE</span>
-    <span class="status">online</span>
-  </div>
-  <nav aria-label="Primary">
-    <a href="#links">Links</a>
-    <a href="#contact">Contact</a>
-  </nav>
-</header>
-
-<main id="main">
-
-  <section class="hero">
-    <p class="eyebrow">// digital identity</p>
-    <h1 id="hero-title" class="hero-title">DEATHBYTE</h1>
-    <p id="hero-tagline" class="tagline">Premium digital identity. Encrypted presence.</p>
-    <p id="hero-bio" class="bio">
-      A single, secure point of contact across every channel.
-    </p>
-    <div class="cta">
-      <a class="btn primary" href="#links">Explore Links</a>
-      <a class="btn ghost" href="#contact">Send Message</a>
+    <div class="sidebar-foot">
+      <span class="system-dot"></span>
+      <div><strong>System online</strong><small>Frontend demo</small></div>
     </div>
-  </section>
+  </aside>
 
-  <section id="links" class="links">
-    <h2 class="section-title">// channels</h2>
-    <div class="cards" id="cards" role="list"></div>
-  </section>
-
-  <section id="contact" class="contact">
-    <h2 class="section-title">// transmit</h2>
-    <form id="contact-form" novalidate autocomplete="off">
-      <div class="field">
-        <label for="name">Name</label>
-        <input id="name" name="name" type="text" required minlength="2" maxlength="80" />
+  <main class="shell">
+    <header class="topbar">
+      <button class="mobile-menu" id="menuButton" aria-label="Open menu">☰</button>
+      <div>
+        <p class="eyebrow">ACCOUNT INTELLIGENCE</p>
+        <h1 id="pageTitle">Dashboard</h1>
       </div>
-      <div class="field">
-        <label for="email">Email</label>
-        <input id="email" name="email" type="email" required maxlength="160" />
+      <div class="actions">
+        <button class="icon-button" id="themeButton" title="Toggle theme" aria-label="Toggle theme">◐</button>
+        <button class="primary-button" id="openCheck">＋ New check</button>
       </div>
-      <div class="field">
-        <label for="message">Message</label>
-        <textarea id="message" name="message" required minlength="10" maxlength="2000" rows="5"></textarea>
+    </header>
+
+    <section id="dashboardView" class="view active">
+      <div class="stats-grid">
+        <article class="stat-card"><span class="stat-label">Monitored accounts</span><strong id="statMonitors">0</strong><small class="positive">● Active</small></article>
+        <article class="stat-card"><span class="stat-label">Checks performed</span><strong id="statChecks">0</strong><small>Today</small></article>
+        <article class="stat-card"><span class="stat-label">Status changes</span><strong id="statChanges">0</strong><small>Recorded</small></article>
       </div>
-      <!-- Honeypot -->
-      <input type="text" name="company" id="company" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true" />
-      <button type="submit" class="btn primary" id="send-btn">Send</button>
-      <p id="form-status" role="status" aria-live="polite"></p>
-    </form>
-  </section>
 
-</main>
+      <section class="panel check-panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">NEW ANALYSIS</p><h2>Verify a target</h2></div>
+          <span class="private-badge">PUBLIC DATA ONLY</span>
+        </div>
 
-<footer>
-  <p>© <span id="year"></span> DEATHBYTE. All rights reserved.</p>
-  <p class="small">deathbyte0x.win</p>
-</footer>
+        <label class="field-label">Platform</label>
+        <div class="platform-grid" role="radiogroup" aria-label="Platform">
+          <button class="platform active" data-platform="TikTok" role="radio" aria-checked="true"><span>♪</span><b>TikTok</b></button>
+          <button class="platform" data-platform="Instagram" role="radio" aria-checked="false"><span>◎</span><b>Instagram</b></button>
+          <button class="platform" data-platform="Snapchat" role="radio" aria-checked="false"><span>♟</span><b>Snapchat</b></button>
+          <button class="platform" data-platform="Telegram" role="radio" aria-checked="false"><span>✈</span><b>Telegram</b></button>
+        </div>
 
-<script src="/script.js" defer></script>
+        <label class="field-label" for="targetInput">Username or public URL</label>
+        <div class="target-row">
+          <input id="targetInput" type="text" placeholder="Enter username or profile URL" autocomplete="off">
+          <button class="verify-button" id="verifyButton"><span>↗</span> Verify target</button>
+        </div>
+        <p class="notice">Demo mode: results are simulated and not official platform confirmations. No private data is accessed.</p>
+      </section>
+
+      <div class="content-grid">
+        <section class="panel">
+          <div class="panel-heading compact"><div><p class="eyebrow">LATEST ACTIVITY</p><h2>Recent history</h2></div><button class="text-button" data-go="history">View all →</button></div>
+          <div id="recentHistory" class="history-list"><div class="empty"><span>◷</span><p>No checks yet</p><small>Your recent account checks will appear here.</small></div></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading compact"><div><p class="eyebrow">AUTOMATION</p><h2>Active monitoring</h2></div></div>
+          <div id="dashboardMonitoring" class="monitor-list"><div class="empty"><span>◉</span><p>Nothing is monitored</p><small>Add a target to begin tracking.</small></div></div>
+        </section>
+      </div>
+    </section>
+
+    <section id="monitoringView" class="view">
+      <section class="panel">
+        <div class="panel-heading"><div><p class="eyebrow">BACKGROUND WATCHES</p><h2>Monitoring</h2></div><button class="primary-button" id="openCheckFromMonitor">＋ Add target</button></div>
+        <div id="monitoringList" class="full-list"></div>
+      </section>
+    </section>
+
+    <section id="historyView" class="view">
+      <section class="panel">
+        <div class="panel-heading"><div><p class="eyebrow">ACTIVITY LOG</p><h2>History</h2></div><button class="text-button" id="clearHistory">Clear history</button></div>
+        <div id="historyList" class="full-list"></div>
+      </section>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="resultModal" aria-hidden="true">
+    <article class="modal" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
+      <button class="modal-close" id="closeModal" aria-label="Close">×</button>
+      <p class="eyebrow">VERIFICATION REPORT</p>
+      <h2 id="reportTitle">Account status</h2>
+      <div id="reportContent"></div>
+      <div class="modal-actions">
+        <button class="secondary-button" id="monitorButton">🔔 Monitor</button>
+        <button class="secondary-button" id="banWatchButton">🛡️ Ban watch</button>
+        <button class="secondary-button" id="unbanWatchButton">🔄 Unban watch</button>
+      </div>
+    </article>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
 </body>
 </html>
